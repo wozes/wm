@@ -13,7 +13,7 @@ Vue.use(VueRouter)
 const routes = [
   {
     //登录页面
-    path:"/login",
+    path:"/",
     component:Login
   },
   {

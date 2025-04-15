@@ -1,6 +1,7 @@
 <template>
 <div class="el">
-  <div class="form1">
+  <p class="show" v-show=login_n @click="show_tip">点击登录</p>
+  <div class="form1" v-show=login_i>
 <el-form ref="ruleForm" :model="ruleForm" status-icon :rules="rules" class="demo-ruleForm">
   <el-form-item label="账户" prop='account'>
     
@@ -11,7 +12,7 @@
     <i @click="ch" slot="suffix" class="iconfont" :class="ch2?'icon-biyan':'icon-yanjing'"></i>
   </el-input>
   </el-form-item>
-  <el-form-item>
+  <el-form-item class="login_sub">
     <el-button type="primary" @click="submit">登录</el-button>
   </el-form-item>
 </el-form>
@@ -33,6 +34,8 @@ data(){
       password:"",
       ch1:true
     },
+    login_n:true,
+    login_i:false,
     rules:{
       account: [
             { required: true, message: '请输入账号', trigger: 'blur' },
@@ -77,6 +80,10 @@ data(){
       this.ch1='password'
       this.ch2=true
     }
+  },
+  show_tip(){
+    this.login_n=false,
+    this.login_i=true
   }
 
 }
@@ -87,14 +94,42 @@ data(){
 .el{
   width:100%;
   height: 100vh;
-  background-color:#2d3c4b;
+  background: url(../../imgs/login.jpg) no-repeat;
+  background-size: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
 
+}
+.show{
+  position: absolute;
+  bottom: 50px;
+  font-size:50px;
+  color: #990099;
+  border: none;
+  border-radius: 15px;
+  display: inline-block;
+  padding: 10px;
+  opacity: .6;
+  transition: bottom 2s ease-in-out ;
+}
+.show:hover{
+  box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, 0.2);
+  bottom: 90px;
+  border: 0.5px solid #fff;
 }
 .form1{
   width: 400px;
+  padding: 20px;
+  background-color: #fff;
+  opacity: .8;
+  border-radius: 5px;
+}
+
+.login_sub{
+  display: flex;
+  justify-content: center;
 }
 .el-icon-user-solid{
   position: absolute;

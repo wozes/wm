@@ -1,15 +1,15 @@
 <template>
 <div class="lymain">
-    <layout-left></layout-left>
-    <layout-right></layout-right>
+   <top-head></top-head>
+   <router-view/>
 </div>
 </template>
 
 <script>
-import LayoutRight from './layoutright.vue'
-import LayoutLeft from './LayoutLeft.vue';
+
+import TopHead from './topHead.vue'
 export default {
-  components: { LayoutRight, LayoutLeft },
+  components: { TopHead },
 
 }
 </script>

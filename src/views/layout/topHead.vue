@@ -38,6 +38,10 @@ export default {
 </script>
 
 <style lang="less" scoped>
+.tophead{
+  width: 100%;
+  padding: 0 100px;
+}
 a{
   text-decoration:none;
 }
